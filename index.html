@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Subasta</title>
+  <meta name="description" content="Catálogo de subasta entre amigos: pon tu oferta y quien dé más al cierre se lo lleva." />
+  <meta name="theme-color" content="#fff6e6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Pixelify+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%8D%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>
+    Modo demo: artículos de ejemplo guardados solo en este navegador.
+    <button type="button" id="demo-reset" class="link">Reiniciar demo</button>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <h1 id="titulo">Cargando…</h1>
+      <p id="descripcion" class="lead"></p>
+      <div class="countdown" id="countdown" hidden>
+        <span class="countdown-dot"></span>
+        <span id="countdown-text"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" class="tab is-active" data-vista="todo" id="tab-todo">Todo</button>
+        <button type="button" role="tab" class="tab" data-vista="mias" id="tab-mias">Mis pujas</button>
+      </div>
+      <div class="chips" id="chips" aria-label="Categorías"></div>
+    </div>
+
+    <p id="estado-carga" class="empty">Cargando catálogo…</p>
+    <section id="grid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer wrap">
+    El pago y la entrega se acuerdan directamente por WhatsApp. 💛
+  </footer>
+
+  <!-- Detalle del artículo -->
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+  <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden>
+    <button type="button" class="sheet-close" id="sheet-close" aria-label="Cerrar">✕</button>
+    <div id="sheet-body"></div>
+  </section>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
